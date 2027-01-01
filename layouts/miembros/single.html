@@ -149,7 +149,7 @@
   </div>
 
   <div class="col-8" style="padding-left: 2rem;">
-    <a href="{{ "miembros/" | relURL }}" style="color: #E95420; text-decoration: none; font-weight: 600; font-size: 0.9rem; text-transform: uppercase;">&larr; Directorio</a>
+    <a href="{{ "miembros/" | relLangURL }}" style="color: #E95420; text-decoration: none; font-weight: 600; font-size: 0.9rem; text-transform: uppercase;">&larr; Directorio</a>
     <h3 style="margin-top: 2.5rem; color: #111; font-weight: 800; font-size: 2rem; border-bottom: 2px solid #eee; padding-bottom: 1rem;">Sobre {{ .Title }}</h3>
     <div class="p-article" style="font-size: 1.1rem; line-height: 1.8; color: #333; margin-top: 2rem;">
       {{ if gt (len (trim (.Content | plainify) " ")) 0 }}{{ .Content }}{{ else if $dcBio }}<p>{{ $dcBio }}</p>{{ end }}
