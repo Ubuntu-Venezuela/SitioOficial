@@ -28,7 +28,7 @@ setInterval(nextSlide, 5000);
 {{ template "_internal/google_analytics.html" . }}
 
 <!-- Search Engine (Pagefind) -->
-<script src="/pagefind/pagefind-ui.js"></script>
+<script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
 <script>
     window.addEventListener('DOMContentLoaded', (event) => {
         new PagefindUI({ 
