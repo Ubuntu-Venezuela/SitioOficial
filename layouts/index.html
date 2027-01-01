@@ -57,7 +57,7 @@
         <p>
           {{i18n "main_ubuntu_desc"}}
         </p>
-        <a href="/download/"><button class="p-button has-icon"><i
+        <a href="{{ "download/" | relURL }}"><button class="p-button has-icon"><i
               class="p-icon--begin-downloading"></i><span>Download</span></button></a>
       </div>
       <div class="col-4">
@@ -193,19 +193,19 @@
       <!-- Grid de 3 imagenes -->
       <div class="col-4" style="padding: 10px;">
         <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
-          <img src="{{ "screenshot/members_sso.jpeg" | relURL }}" alt="Dashboard SSO" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='img/logo.png';">
+          <img src="{{ "screenshot/members_sso.jpeg" | relURL }}" alt="Dashboard SSO" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='{{ "img/logo.png" | relURL }}';">
           <div style="padding: 1rem; text-align: center; color: #333; font-weight: bold; font-size: 0.8rem;">{{ i18n "home_preview_sso" }}</div>
         </div>
       </div>
       <div class="col-4" style="padding: 10px;">
         <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
-          <img src="{{ "screenshot/news_discourse.jpeg" | relURL }}" alt="Timeline Noticias" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='img/logo.png';">
+          <img src="{{ "screenshot/news_discourse.jpeg" | relURL }}" alt="Timeline Noticias" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='{{ "img/logo.png" | relURL }}';">
           <div style="padding: 1rem; text-align: center; color: #333; font-weight: bold; font-size: 0.8rem;">{{ i18n "home_preview_news" }}</div>
         </div>
       </div>
       <div class="col-4" style="padding: 10px;">
         <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
-          <img src="{{ "screenshot/about_page.jpeg" | relURL }}" alt="Pagina About" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='img/logo.png';">
+          <img src="{{ "screenshot/about_page.jpeg" | relURL }}" alt="Pagina About" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='{{ "img/logo.png" | relURL }}';">
           <div style="padding: 1rem; text-align: center; color: #333; font-weight: bold; font-size: 0.8rem;">{{ i18n "home_preview_about" }}</div>
         </div>
       </div>

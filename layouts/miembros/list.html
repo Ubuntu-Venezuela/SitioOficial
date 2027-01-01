@@ -185,7 +185,7 @@
     
     <div class="card-section-top">
       <div class="avatar-wrap">
-        <img src="{{ $img | safeURL }}" alt="{{ .Title }}" class="miembro-avatar" loading="lazy" onerror="this.onerror=null; this.src='/img/default-avatar.png';">
+        <img src="{{ $img | safeURL }}" alt="{{ .Title }}" class="miembro-avatar" loading="lazy" onerror="this.onerror=null; this.src='{{ "img/default-avatar.png" | relURL }}';">
         {{ if $isMember }}
           {{ $fIcon := $flairUrl }}
           {{ if not $fIcon }}{{ $fIcon = "https://ubuntucommunity.s3.dualstack.us-east-2.amazonaws.com/original/3X/f/9/f94871ad7dea3ae2a193f2a099aa669a57cf23ea.png" }}{{ end }}

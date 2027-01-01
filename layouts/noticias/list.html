@@ -121,7 +121,7 @@
               {{ if .Params.thumbnail }}
                 <img src="{{ .Params.thumbnail }}" alt="{{ .Title }}" style="width: 100%; height: 100%; object-fit: cover;">
               {{ else }}
-                <img src="/img/logo.png" alt="Ubuntu Venezuela" style="width: 30px; height: auto; opacity: 0.3;">
+                <img src="{{ "img/logo.png" | relURL }}" alt="Ubuntu Venezuela" style="width: 30px; height: auto; opacity: 0.3;">
               {{ end }}
             </div>
             
@@ -155,7 +155,7 @@
               <!-- Foto real o Letra capital -->
               {{ if .Params.image }}
                 <div class="discourse-avatar" title="{{ $author }}">
-                  <img src="{{ .Params.image }}" alt="{{ $author }}" loading="lazy" onerror="this.onerror=null; this.src='/img/default-avatar.png';">
+                  <img src="{{ .Params.image }}" alt="{{ $author }}" loading="lazy" onerror="this.onerror=null; this.src='{{ "img/default-avatar.png" | relURL }}';">
                 </div>
               {{ else }}
                 <div class="discourse-avatar" style="background-color: {{ $bgColor }};" title="{{ $author }}">
