@@ -115,7 +115,9 @@
   <div class="col-4">
     <div style="background: #fff; padding: 2.5rem 1.5rem; border-radius: 12px; text-align: center; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 10px 40px rgba(0,0,0,0.04); position: sticky; top: 80px;">
       <div class="profile-avatar-wrap">
-        <img src="{{ $img | safeURL }}" alt="{{ .Title }}" class="{{ $border }} profile-avatar" onerror="this.onerror=null; this.src='{{ "img/default-avatar.png" | relURL }}';">
+        {{ $imgSrc := $img }}
+{{ if hasPrefix $img "/img/" }}{{ $imgSrc = strings.TrimPrefix "/" $img | relURL }}{{ end }}
+<img src="{{ $imgSrc | safeURL }}" alt="{{ .Title }}" class="{{ $border }} profile-avatar" onerror="this.onerror=null; this.src='{{ "img/default-avatar.png" | relURL }}';">
         {{ if $isMember }}
           {{ $fIcon := $flairUrl }}
           {{ if not $fIcon }}{{ $fIcon = "https://ubuntucommunity.s3.dualstack.us-east-2.amazonaws.com/original/3X/f/9/f94871ad7dea3ae2a193f2a099aa669a57cf23ea.png" }}{{ end }}

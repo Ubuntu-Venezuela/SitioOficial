@@ -30,5 +30,5 @@ Ubuntu ecosystem. The process is described in the
 ### Already part of the team?
 
 If you are an active community member, request your inclusion in the
-[Members Directory](/miembros/ "Members Directory") to appear with your official profile,
+[Members Directory]({{< ref "miembros/_index.en.md" >}} "Members Directory") to appear with your official profile,
 badges and awards on this website.

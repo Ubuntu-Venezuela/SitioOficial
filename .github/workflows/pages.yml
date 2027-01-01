@@ -3,13 +3,29 @@ name: Publish GitHub Pages
 on:
   push:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Update Planeta Ubuntu News"]
+    types: [completed]
 
 permissions:
   contents: read
 
 jobs:
   deploy:
-    if: github.repository != 'Ubuntu-Venezuela/SitioOficial' || github.ref_name == github.event.repository.default_branch
+    if: >-
+      github.ref_type == 'branch' &&
+      (
+        github.repository != 'Ubuntu-Venezuela/SitioOficial' ||
+        github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      ) &&
+      (
+        github.event_name != 'workflow_run' ||
+        (
+          github.repository == 'Ubuntu-Venezuela/SitioOficial' &&
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_branch == github.event.repository.default_branch
+        )
+      )
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -55,4 +71,5 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Publish preview URL
-        run: echo "Preview URL: ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Preview URL: ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"

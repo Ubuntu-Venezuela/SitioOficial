@@ -30,5 +30,5 @@ en [Ubuntu Venezuela Team](https://wiki.ubuntu.com/VenezuelaTeam).
 ### ¿Ya formas parte del equipo?
 
 Si ya eres miembro activo de la comunidad, solicita tu inclusión en el
-[Directorio de Miembros](/miembros/ "Directorio de Miembros") para aparecer con tu perfil
+[Directorio de Miembros]({{< ref "miembros/_index.md" >}} "Directorio de Miembros") para aparecer con tu perfil
 oficial, placas y reconocimientos en esta web.
