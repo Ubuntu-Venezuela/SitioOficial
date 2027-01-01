@@ -31,7 +31,7 @@
         <h1>{{.Title}}</h1>
         <p>{{ .Content }}</p>
         {{ range .Params.buttons }}
-        <a href="{{ if in .url "://" }}{{ .url }}{{ else }}{{ .url | relLangURL }}{{ end }}"><button>{{.label}}</button></a>
+        <a href="{{ if in .url "://" }}{{ .url }}{{ else }}{{ strings.TrimPrefix "/" .url | relLangURL }}{{ end }}"><button>{{.label}}</button></a>
         {{ end }}
       </div>
       <div class="col-4 right-section">
@@ -81,7 +81,7 @@
     <div class="row u-equal-height" style="position: relative; z-index: 1; margin: 0 auto; max-width: 76rem;">
       {{ range .Site.Params.home_features.cards }}
       <div class="col-3" style="display: flex; padding: 0.5rem;">
-        <a href="{{ if in .url "://" }}{{ .url | safeURL }}{{ else }}{{ .url | relLangURL }}{{ end }}" class="modern-feature-card" style="
+        <a href="{{ if in .url "://" }}{{ .url | safeURL }}{{ else }}{{ strings.TrimPrefix "/" .url | relLangURL }}{{ end }}" class="modern-feature-card" style="
           width: 100%;
           display: flex; 
           flex-direction: column; 
