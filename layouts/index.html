@@ -19,7 +19,7 @@
         <a href="{{.Site.Params.main_slide.link | relLangURL}}"><button>{{.Site.Params.main_slide.label}}</button></a>
       </div>
       <div class="col-4 right-section">
-        <img src='{{ "/img/logo.svg" | relURL }}' style="width: 200px;" alt="" />
+        <img src='{{ "img/logo.svg" | relURL }}' style="width: 200px;" alt="" />
       </div>
     </div>
   </section>
@@ -31,7 +31,7 @@
         <h1>{{.Title}}</h1>
         <p>{{ .Content }}</p>
         {{ range .Params.buttons }}
-        <a href="{{ if in .url "://" }}{{ .url }}{{ else }}{{ .url | relLangURL }}{{ end }}"><button>{{.label}}</button></a>
+        <a href="{{ if in .url "://" }}{{ .url }}{{ else }}{{ strings.TrimPrefix "/" .url | relLangURL }}{{ end }}"><button>{{.label}}</button></a>
         {{ end }}
       </div>
       <div class="col-4 right-section">
@@ -57,11 +57,11 @@
         <p>
           {{i18n "main_ubuntu_desc"}}
         </p>
-        <a href="/download/"><button class="p-button has-icon"><i
+        <a href="{{ "download/" | relURL }}"><button class="p-button has-icon"><i
               class="p-icon--begin-downloading"></i><span>Download</span></button></a>
       </div>
       <div class="col-4">
-        <img src="{{ "/img/ubuntu_platforms.svg" | relURL }}" alt="">
+        <img src="{{ "img/ubuntu_platforms.svg" | relURL }}" alt="">
       </div>
     </div>
   </section>
@@ -81,7 +81,7 @@
     <div class="row u-equal-height" style="position: relative; z-index: 1; margin: 0 auto; max-width: 76rem;">
       {{ range .Site.Params.home_features.cards }}
       <div class="col-3" style="display: flex; padding: 0.5rem;">
-        <a href="{{ if in .url "://" }}{{ .url | safeURL }}{{ else }}{{ .url | relLangURL }}{{ end }}" class="modern-feature-card" style="
+        <a href="{{ if in .url "://" }}{{ .url | safeURL }}{{ else }}{{ strings.TrimPrefix "/" .url | relLangURL }}{{ end }}" class="modern-feature-card" style="
           width: 100%;
           display: flex; 
           flex-direction: column; 
@@ -193,19 +193,19 @@
       <!-- Grid de 3 imagenes -->
       <div class="col-4" style="padding: 10px;">
         <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
-          <img src="{{ "screenshot/members_sso.jpeg" | relURL }}" alt="Dashboard SSO" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='img/logo.png';">
+          <img src="{{ "screenshot/members_sso.jpeg" | relURL }}" alt="Dashboard SSO" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='{{ "img/logo.png" | relURL }}';">
           <div style="padding: 1rem; text-align: center; color: #333; font-weight: bold; font-size: 0.8rem;">{{ i18n "home_preview_sso" }}</div>
         </div>
       </div>
       <div class="col-4" style="padding: 10px;">
         <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
-          <img src="{{ "screenshot/news_discourse.jpeg" | relURL }}" alt="Timeline Noticias" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='img/logo.png';">
+          <img src="{{ "screenshot/news_discourse.jpeg" | relURL }}" alt="Timeline Noticias" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='{{ "img/logo.png" | relURL }}';">
           <div style="padding: 1rem; text-align: center; color: #333; font-weight: bold; font-size: 0.8rem;">{{ i18n "home_preview_news" }}</div>
         </div>
       </div>
       <div class="col-4" style="padding: 10px;">
         <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
-          <img src="{{ "screenshot/about_page.jpeg" | relURL }}" alt="Pagina About" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='img/logo.png';">
+          <img src="{{ "screenshot/about_page.jpeg" | relURL }}" alt="Pagina About" style="width: 100%; display: block;" onerror="this.onerror=null; this.src='{{ "img/logo.png" | relURL }}';">
           <div style="padding: 1rem; text-align: center; color: #333; font-weight: bold; font-size: 0.8rem;">{{ i18n "home_preview_about" }}</div>
         </div>
       </div>

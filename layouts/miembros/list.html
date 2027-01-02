@@ -4,7 +4,7 @@
     <h1 style="color: #111; font-weight: 700; font-size: 2.5rem; letter-spacing: -0.5px; margin-bottom: 0.5rem;">{{ .Site.Params.members_dir.title }}</h1>
     <p style="color: #555; font-size: 1.1rem; max-width: 800px; margin: 0 auto; line-height: 1.5;">
       {{ .Site.Params.members_dir.subtitle }}<br>
-      <a href="{{ .Site.Params.members_dir.join_url }}" style="color: #E95420; font-weight: 500; text-decoration: none; font-size: 0.95rem;">{{ .Site.Params.members_dir.join_html }}</a>
+      <a href="{{ .Site.Params.members_dir.join_url | relLangURL }}" style="color: #E95420; font-weight: 500; text-decoration: none; font-size: 0.95rem;">{{ .Site.Params.members_dir.join_html }}</a>
     </p>
   </div>
 </div>
@@ -185,7 +185,9 @@
     
     <div class="card-section-top">
       <div class="avatar-wrap">
-        <img src="{{ $img | safeURL }}" alt="{{ .Title }}" class="miembro-avatar" loading="lazy" onerror="this.onerror=null; this.src='/img/default-avatar.png';">
+        {{ $imgSrc := $img }}
+{{ if hasPrefix $img "/img/" }}{{ $imgSrc = strings.TrimPrefix "/" $img | relURL }}{{ end }}
+<img src="{{ $imgSrc | safeURL }}" alt="{{ .Title }}" class="miembro-avatar" loading="lazy" onerror="this.onerror=null; this.src='{{ "img/default-avatar.png" | relURL }}';">
         {{ if $isMember }}
           {{ $fIcon := $flairUrl }}
           {{ if not $fIcon }}{{ $fIcon = "https://ubuntucommunity.s3.dualstack.us-east-2.amazonaws.com/original/3X/f/9/f94871ad7dea3ae2a193f2a099aa669a57cf23ea.png" }}{{ end }}

@@ -31,14 +31,14 @@ Use these bases for your own events:
       <div class="p-card">
         <h4>Base SVG Template</h4>
         <p>Official model with the `tspan3951` ID already configured.</p>
-        <a href="/recursos/certificados/plantilla-base.svg" class="p-button--neutral" download>Download SVG</a>
+        <a href="plantilla-base.svg" class="p-button--neutral" download>Download SVG</a>
       </div>
     </div>
     <div class="col-6">
       <div class="p-card">
         <h4>Example Excel</h4>
         <p>Correct format for the speaker and attendee list.</p>
-        <a href="/recursos/certificados/lista-ejemplo.xls" class="p-button--neutral" download>Download XLS</a>
+        <a href="lista-ejemplo.xls" class="p-button--neutral" download>Download XLS</a>
       </div>
     </div>
   </div>

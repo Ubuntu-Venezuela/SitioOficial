@@ -10,7 +10,7 @@
                     "No intentes encontrar la página, eso es imposible. En su lugar, intenta darte cuenta de la verdad: No hay página. Esta no es la dirección que buscas."
                 </p>
                 <div style="margin-top: 40px;">
-                    <a href="/" class="p-button--primary">Volver al mundo real</a>
+                    <a href="{{ .Site.Home.RelPermalink }}" class="p-button--primary">Volver al mundo real</a>
                     <a href="javascript:void(0)" class="p-button--neutral" onclick="document.getElementById('search-overlay').style.display='flex'">Buscar en el sistema</a>
                 </div>
             </div>

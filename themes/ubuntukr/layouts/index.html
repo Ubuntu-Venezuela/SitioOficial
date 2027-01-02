@@ -16,10 +16,10 @@
       <div class="col-8 left-section">
         <h1>{{.Site.Title}}</h1>
         <p>{{.Site.Params.description}}</p>
-        <a href="{{.Site.Params.main_slide.link}}"><button>{{.Site.Params.main_slide.label}}</button></a>
+        <a href="{{ .Site.Params.main_slide.link | relLangURL }}"><button>{{.Site.Params.main_slide.label}}</button></a>
       </div>
       <div class="col-4 right-section">
-        <img src='{{ "/img/UbuntuKrCircleTag.svg" | relURL }}' style="width: 200px;" alt="" />
+        <img src='{{ "img/UbuntuKrCircleTag.svg" | relURL }}' style="width: 200px;" alt="" />
       </div>
     </div>
   </section>
@@ -31,7 +31,7 @@
         <h1>{{.Title}}</h1>
         <p>{{ .Content }}</p>
         {{ range .Params.buttons }}
-        <a href="{{ if hasPrefix .url "/" }}{{ .url }}{{ else }}/{{ .url }}{{ end }}"><button>{{.label}}</button></a>
+        <a href="{{ if in .url "://" }}{{ .url | safeURL }}{{ else }}{{ strings.TrimPrefix "/" .url | relLangURL }}{{ end }}"><button>{{.label}}</button></a>
         {{ end }}
       </div>
       <div class="col-4 right-section">
@@ -61,7 +61,7 @@
               class="p-icon--begin-downloading"></i><span>Download</span></button></a>
       </div>
       <div class="col-4">
-        <img src="{{ "/img/ubuntu_platforms.svg" | relURL }}" alt="">
+        <img src="{{ "img/ubuntu_platforms.svg" | relURL }}" alt="">
       </div>
     </div>
   </section>
@@ -187,7 +187,7 @@
     <div class="row">
       <div class="col-12 text-center" style="text-align: center; padding: 40px 0;">
         <hr class="p-rule">
-        <a href="/admin/" class="p-button--neutral"> <i class="p-icon--settings"></i> Panel Administrativo (Editores)</a>
+        <a href="{{ "admin/" | relURL }}" class="p-button--neutral"> <i class="p-icon--settings"></i> Panel Administrativo (Editores)</a>
       </div>
     </div>
   </footer>
