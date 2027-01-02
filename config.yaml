@@ -12,7 +12,7 @@ params:
   github: ubuntu-ve
   launchpad: ubuntu-ve
   #mastodon: https://floss.social/@ubuntu_VE
-  source_repo: https://github.com/Ubuntu-Venezuela/SitioOficial
+  source_repo: https://github.com/Ubuntu-Venezuela/Ubuntu-Venezuela.github.io
 defaultContentLanguage: es
 languages:
   es:

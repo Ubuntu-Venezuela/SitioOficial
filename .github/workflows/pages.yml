@@ -15,13 +15,13 @@ jobs:
     if: >-
       github.ref_type == 'branch' &&
       (
-        github.repository != 'Ubuntu-Venezuela/SitioOficial' ||
+        github.repository != 'Ubuntu-Venezuela/Ubuntu-Venezuela.github.io' ||
         github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
       ) &&
       (
         github.event_name != 'workflow_run' ||
         (
-          github.repository == 'Ubuntu-Venezuela/SitioOficial' &&
+          github.repository == 'Ubuntu-Venezuela/Ubuntu-Venezuela.github.io' &&
           github.event.workflow_run.conclusion == 'success' &&
           github.event.workflow_run.head_branch == github.event.repository.default_branch
         )
@@ -58,10 +58,18 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
+      - name: Set Hugo base URL
+        run: |
+          repository_name="${GITHUB_REPOSITORY#*/}"
+          if [[ "$repository_name" == "${GITHUB_REPOSITORY_OWNER}.github.io" ]]; then
+            base_url="https://${GITHUB_REPOSITORY_OWNER}.github.io/"
+          else
+            base_url="https://${GITHUB_REPOSITORY_OWNER}.github.io/${repository_name}/"
+          fi
+          echo "HUGO_BASEURL=$base_url" >> "$GITHUB_ENV"
+
       - name: Build site
         run: npm run build
-        env:
-          HUGO_BASEURL: ${{ github.repository == 'Ubuntu-Venezuela/SitioOficial' && 'https://beta.ubuntu.org.ve/' || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

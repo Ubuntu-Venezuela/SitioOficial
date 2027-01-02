@@ -44,8 +44,8 @@ Para ejecutar el sitio localmente y ver los cambios en tiempo real, asegúrate d
 ### Instalación y previsualización
 1. Clona el repositorio:
    ```bash
-   git clone https://github.com/Ubuntu-Venezuela/SitioOficial.git
-   cd SitioOficial
+   git clone https://github.com/Ubuntu-Venezuela/Ubuntu-Venezuela.github.io.git
+   cd Ubuntu-Venezuela.github.io
    ```
 2. Inicia el servidor de desarrollo:
    ```bash
